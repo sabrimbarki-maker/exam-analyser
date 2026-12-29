@@ -1202,7 +1202,7 @@ window.addEventListener('beforeprint', () => {
   if (VIEW !== 'class' || !C().hasData) return;
   const v = $('v-class'), ps = [...v.querySelectorAll('.pane')]; PST = ps.map((p) => p.hidden); ITEM = null;
   document.body.classList.add('printing'); if (PLANP && CLS === 'an') document.body.classList.add('planprint'); ps.forEach((p) => { p.hidden = false; }); v.style.width = '690px'; drawCharts();
-  PNUM.textContent = `@page { @bottom-center { content: "${PLANP ? 'الخطة العلاجية – ' : ''}${cssText($('cls_title').textContent)} – صفحة " counter(page, arabic-indic) " من " counter(pages, arabic-indic); direction: rtl; font: 600 10px "Segoe UI", Tahoma, Arial, sans-serif; color: #5B6472; } }`;
+  PNUM.textContent = `@page { @bottom-right { content: "برنامج التحليل من إعداد: الأستاذ صبري مباركي"; direction: rtl; text-align: right; white-space: nowrap; font: 600 10px "Segoe UI", Tahoma, Arial, sans-serif; color: #5B6472; } @bottom-left { text-align: left; white-space: nowrap; content: "${PLANP ? 'الخطة العلاجية – ' : ''}${cssText($('cls_title').textContent)} – صفحة " counter(page, arabic-indic) " من " counter(pages, arabic-indic); direction: rtl; font: 600 10px "Segoe UI", Tahoma, Arial, sans-serif; color: #5B6472; } }`;
 });
 window.addEventListener('afterprint', () => {
   PLANP = false; document.body.classList.remove('planprint');
